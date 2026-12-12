@@ -1,16 +1,16 @@
-# React + Vite
+# ⚡ SoundBeam — Air-Gapped Acoustic Data Transfer
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+**Live Demo:** https://soundbeam-phi.vercel.app
 
-Currently, two official plugins are available:
+SoundBeam is a browser-native, offline-first Progressive Web App (PWA) that transmits encrypted text, offline GPS coordinates, credentials, and payment triggers between devices using sound waves—without Wi-Fi, Bluetooth, cellular data, or backend servers.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Key Features
+- **Dual-Band FSK Modulation:** Switch between **Near-Ultrasonic (`15.5–18.5 kHz`)** for discreet close-range transfer and **Audible (`1.4–3.2 kHz`)** for room-wide broadcast.
+- **Session Pairing with Random PIN:** Generates a cryptographic 4-digit PIN (`crypto.getRandomValues`) to XOR-encrypt payloads before acoustic modulation.
+- **Two-Way Acoustic Handshake (ACK):** Receiver emits a confirmation frequency upon checksum verification so the sender sees real-time delivery status.
+- **Offline PWA & Smart Actions:** Works in Airplane Mode once cached, supporting UTF-8 (Tamil, emojis, links), offline GPS capture, and one-tap Copy / Maps / UPI triggers.
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Tech Stack
+- **Frontend:** React + Vite + HTML5 Canvas (Real-time FFT Spectrum Visualizer)
+- **Audio DSP Engine:** Native Web Audio API (`OscillatorNode`, `AnalyserNode`, custom FSK demodulator)
+- **Offline Support:** `vite-plugin-pwa` (Service Worker caching)
